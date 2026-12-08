@@ -1,0 +1,1059 @@
+/* ========================================
+   APP LAYOUT
+======================================== */
+
+.app {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.app-header {
+    margin-bottom: 28px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.app-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.app-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 14px;
+}
+
+.app-header h1 {
+    margin-bottom: 16px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(29px, 5vw, 46px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.045em;
+}
+
+.app-header p {
+    color: var(--color-muted);
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+}
+
+/* ========================================
+   THEME TOGGLE
+======================================== */
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
+}
+
+.theme-toggle svg {
+    transition: transform 0.35s ease;
+}
+
+.theme-toggle:hover svg {
+    transform: rotate(20deg);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+/* ========================================
+   PROGRESS CARD
+======================================== */
+
+.todo-stats {
+    position: relative;
+    overflow: hidden;
+
+    padding: 28px;
+    margin-bottom: 24px;
+
+    color: var(--progress-text);
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            var(--progress-highlight),
+            transparent 75%
+        ),
+        var(--progress-bg);
+
+    border: 1px solid var(--progress-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-progress);
+}
+
+.todo-stats::before,
+.todo-stats::after {
+    content: "";
+    position: absolute;
+
+    border: 1px solid var(--progress-border);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.todo-stats::before {
+    width: 280px;
+    height: 280px;
+
+    top: -160px;
+    right: -60px;
+}
+
+.todo-stats::after {
+    width: 340px;
+    height: 340px;
+
+    top: -190px;
+    right: -90px;
+}
+
+.progress-overview,
+.stats-grid {
+    position: relative;
+    z-index: 1;
+}
+
+.progress-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.progress-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.progress-caption {
+    color: var(--progress-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.progress-content h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.045em;
+}
+
+.progress-content p {
+    color: var(--progress-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   CIRCULAR PROGRESS
+======================================== */
+
+.progress-ring {
+    position: relative;
+
+    width: 116px;
+    height: 116px;
+    flex-shrink: 0;
+}
+
+.progress-ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ring-track,
+.ring-fill {
+    fill: none;
+    stroke-width: 8;
+}
+
+.ring-track {
+    stroke: var(--progress-track);
+}
+
+.ring-fill {
+    stroke: var(--progress-fill);
+    stroke-linecap: round;
+
+    transition:
+        stroke-dashoffset 0.6s
+            cubic-bezier(0.22, 1, 0.36, 1),
+        opacity var(--transition);
+}
+
+.ring-value {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--progress-text);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   STATISTICS
+======================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    padding-top: 22px;
+    margin-top: 24px;
+
+    border-top: 1px solid var(--progress-border);
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.stat-card:not(:first-child) {
+    padding-left: 20px;
+    border-left: 1px solid var(--progress-border);
+}
+
+.stat-value {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    color: var(--progress-muted);
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   TASK PANEL
+======================================== */
+
+.todo-panel {
+    padding: 24px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.panel-header h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+/* ========================================
+   SORTING
+======================================== */
+
+.todo-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--color-muted);
+}
+
+.todo-sort > svg {
+    flex-shrink: 0;
+}
+
+.todo-sort select {
+    min-height: 40px;
+    max-width: 100%;
+
+    padding: 8px 12px;
+
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.todo-sort select:hover {
+    border-color: var(--color-primary);
+}
+
+/* ========================================
+   TASK INPUT
+======================================== */
+
+.todo-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+
+    margin-bottom: 24px;
+}
+
+.todo-form input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 16px 18px;
+
+    color: var(--color-text);
+    background: var(--color-surface-soft);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    font-size: 15px;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.todo-form input::placeholder {
+    color: var(--color-placeholder);
+}
+
+.todo-form input:hover {
+    border-color: var(--color-checkbox-border);
+}
+
+.todo-form input:focus {
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+}
+
+.todo-form button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 52px;
+    padding: 14px 22px;
+
+    color: var(--color-button-text);
+    background: var(--color-button);
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.todo-form button:hover:not(:disabled) {
+    background: var(--color-button-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.todo-form button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.todo-form button:disabled {
+    background: var(--color-disabled);
+    color: var(--color-disabled-text);
+}
+
+/* ========================================
+   FILTERS
+======================================== */
+
+.todo-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+
+    padding: 5px;
+    margin-bottom: 20px;
+
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 8px;
+
+    color: var(--color-muted);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 550;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
+}
+
+.filter-button:hover {
+    color: var(--color-primary);
+    background: var(--color-surface-hover);
+}
+
+.filter-button.active {
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-sm);
+    font-weight: 650;
+}
+
+.filter-count {
+    min-width: 24px;
+    padding: 3px 6px;
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   TASK LIST
+======================================== */
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    min-height: 68px;
+    padding: 12px 16px;
+
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+
+    animation: task-appear 1s ease backwards;
+}
+
+.todo-item:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-checkbox-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.todo-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+
+    cursor: pointer;
+}
+
+.todo-title {
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    transition: color var(--transition);
+}
+
+.todo-item.completed .todo-title {
+    color: var(--color-completed);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+/* ========================================
+   CUSTOM CHECKBOX
+======================================== */
+
+.todo-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: grid;
+    place-items: center;
+
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin: 0;
+
+    border: 2px solid var(--color-checkbox-border);
+    border-radius: 50%;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.todo-label:hover input[type="checkbox"] {
+    border-color: var(--color-primary);
+}
+
+.todo-label input[type="checkbox"]:active {
+    transform: scale(0.88);
+}
+
+.todo-label input[type="checkbox"]:checked {
+    background: var(--color-button);
+    border-color: var(--color-button);
+}
+
+.todo-label input[type="checkbox"]::before {
+    content: "";
+
+    width: 10px;
+    height: 6px;
+
+    border-left: 2px solid var(--color-button-text);
+    border-bottom: 2px solid var(--color-button-text);
+
+    transform: rotate(-45deg) scale(0);
+
+    transition: transform var(--transition);
+}
+
+.todo-label input[type="checkbox"]:checked::before {
+    transform: rotate(-45deg) scale(1);
+}
+
+/* ========================================
+   DELETE BUTTON
+======================================== */
+
+.delete-button {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    color: var(--color-muted);
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.delete-button:hover {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.delete-button:active {
+    transform: scale(0.9);
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 240px;
+    padding: 36px 20px;
+
+    background: var(--color-surface-soft);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+
+    text-align: center;
+}
+
+.empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 76px;
+    height: 76px;
+    margin-bottom: 8px;
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 24px;
+}
+
+.empty-state h3 {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.empty-state p {
+    max-width: 300px;
+
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.app-footer {
+    margin-top: 28px;
+
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes task-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 768px) {
+    .app {
+        padding: 32px 20px;
+    }
+
+    .todo-stats {
+        padding: 24px;
+    }
+
+    .todo-panel {
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   MOBILE DEVICES
+======================================== */
+
+@media (max-width: 560px) {
+    .app {
+        padding: 24px 16px;
+    }
+
+    .app-header {
+        margin-bottom: 24px;
+    }
+
+    .header-top {
+        margin-bottom: 24px;
+    }
+
+    .app-eyebrow {
+        font-size: 11px;
+        gap: 10px;
+    }
+
+    .app-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .app-header h1 {
+        font-size: clamp(26px, 7vw, 34px);
+    }
+
+    .app-header p {
+        font-size: 14px;
+    }
+
+    .todo-stats {
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    .progress-overview {
+        gap: 12px;
+    }
+
+    .progress-content {
+        gap: 8px;
+    }
+
+    .progress-content h2 {
+        font-size: 21px;
+    }
+
+    .progress-content p {
+        font-size: 12px;
+    }
+
+    .progress-ring {
+        width: 88px;
+        height: 88px;
+    }
+
+    .ring-value {
+        font-size: 22px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+        padding-top: 18px;
+        margin-top: 18px;
+    }
+
+    .stat-card:not(:first-child) {
+        padding-left: 10px;
+    }
+
+    .stat-value {
+        font-size: 26px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .todo-panel {
+        padding: 16px;
+    }
+
+    .panel-header {
+        margin-bottom: 18px;
+    }
+
+    .panel-header h2 {
+        font-size: 20px;
+    }
+
+    .todo-sort {
+        gap: 6px;
+    }
+
+    .todo-sort select {
+        font-size: 12px;
+    }
+
+    .todo-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .todo-form input {
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    .todo-filters {
+        gap: 3px;
+        padding: 4px;
+    }
+
+    .filter-button {
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px 3px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .todo-item {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .todo-label {
+        gap: 10px;
+    }
+
+    .todo-title {
+        font-size: 14px;
+    }
+
+    .empty-state {
+        min-height: 220px;
+        padding: 28px 16px;
+    }
+
+    .app-footer {
+        margin-top: 24px;
+        font-size: 11px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+    .app {
+        padding-inline: 12px;
+    }
+
+    .todo-stats,
+    .todo-panel {
+        padding: 14px;
+    }
+
+    .progress-ring {
+        width: 76px;
+        height: 76px;
+    }
+
+    .progress-content h2 {
+        font-size: 18px;
+    }
+
+    .ring-value {
+        font-size: 19px;
+    }
+
+    .filter-button {
+        font-size: 10px;
+    }
+}
+@keyframes section-enter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.app-header {
+    animation: section-enter 0.5s ease backwards;
+}
+
+.todo-stats {
+    animation: section-enter 0.5s ease 0.1s backwards;
+}
+
+.todo-panel {
+    animation: section-enter 0.5s ease 0.2s backwards;
+}
+
+.app-footer {
+    animation: section-enter 0.5s ease 0.3s backwards;
+}
+@keyframes checkbox-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.23);
+    }
+
+    75% {
+        transform: scale(0.92);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.todo-label input[type="checkbox"]:checked {
+    animation: checkbox-pop 0.35s ease;
+}
+@keyframes progress-success {
+    0%, 100% {
+        transform: scale(1);
+        filter: none;
+    }
+
+    45% {
+        transform: scale(1.1);
+        filter: drop-shadow(
+            0 0 10px var(--progress-fill)
+        );
+    }
+}
+
+.progress-ring[aria-valuenow="100"] {
+    animation: progress-success 0.85s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .todo-item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+        border-color: var(--color-checkbox-border);
+    }
+
+    .delete-button:hover svg {
+        transform: rotate(-8deg);
+    }
+}
+
+.delete-button svg {
+    transition: transform 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .app-header,
+    .todo-stats,
+    .todo-panel,
+    .app-footer,
+    .todo-item,
+    .progress-ring,
+    .todo-label input[type="checkbox"] {
+        animation: none !important;
+    }
+
+    .ring-fill {
+        transition: none;
+    }
+}

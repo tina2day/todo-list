@@ -1,0 +1,204 @@
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:root {
+    --font-main: "Manrope", sans-serif;
+    --font-heading: "Unbounded", sans-serif;
+
+    font-family: var(--font-main);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    color-scheme: light;
+
+    --color-bg: #f5f2fa;
+    --color-surface: #ffffff;
+    --color-surface-soft: #faf8fd;
+    --color-surface-hover: #f1ecf8;
+
+    --color-text: #282136;
+    --color-muted: #746d82;
+    --color-placeholder: #81798f;
+    --color-border: #e6e0ee;
+
+    --color-primary: #7654bd;
+    --color-primary-hover: #6543aa;
+    --color-primary-light: #eee6fa;
+
+    --color-button: #7654bd;
+    --color-button-hover: #6543aa;
+    --color-button-text: #ffffff;
+
+    --color-disabled: #e8e0f3;
+    --color-disabled-text: #817394;
+
+    --color-danger: #bb4563;
+    --color-danger-light: #fcebf0;
+
+    --color-checkbox-border: #ab9bc5;
+    --color-completed: #81778f;
+
+    --progress-bg: #eee5f8;
+    --progress-highlight: #fffaf3;
+
+    --progress-text: #49365f;
+    --progress-muted: #76648f;
+
+    --progress-track: #ddd0ed;
+    --progress-fill: #9876ca;
+
+    --progress-border: #dbcee9;
+
+    --shadow-progress: 0 10px 32px rgba(112, 82, 155, 0.08);
+
+    --glow-primary: rgba(169, 139, 232, 0.16);
+    --glow-secondary: rgba(160, 194, 180, 0.12);
+
+    --shadow-sm: 0 4px 16px rgba(48, 37, 68, 0.05);
+    --shadow-md: 0 12px 36px rgba(48, 37, 68, 0.08);
+    --shadow-progress: 0 12px 32px rgba(48, 37, 68, 0.18);
+
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+
+    --transition: 200ms ease;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-bg: #14111d;
+    --color-surface: #211c2c;
+    --color-surface-soft: #292335;
+    --color-surface-hover: #332b42;
+
+    --color-text: #f3edf9;
+    --color-muted: #ada3bc;
+    --color-placeholder: #a297b3;
+    --color-border: #3a3149;
+
+    --color-primary: #bda3f5;
+    --color-primary-hover: #d2bfff;
+    --color-primary-light: #35284d;
+
+    --color-button: #bda3f5;
+    --color-button-hover: #d2bfff;
+    --color-button-text: #21172f;
+
+    --color-disabled: #372e47;
+    --color-disabled-text: #a297b3;
+
+    --color-danger: #f18ca5;
+    --color-danger-light: #442638;
+
+    --color-checkbox-border: #837393;
+    --color-completed: #a297b3;
+
+    --progress-bg: #302344;
+    --progress-highlight: #513b72;
+    --progress-text: #f9f4ff;
+    --progress-muted: #cbbce1;
+    --progress-track: #504064;
+    --progress-fill: #c5a6ff;
+    --progress-border: rgba(255, 255, 255, 0.12);
+
+    --glow-primary: rgba(109, 72, 172, 0.14);
+    --glow-secondary: rgba(72, 53, 115, 0.10);
+
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.18);
+    --shadow-progress: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    background-image:
+        radial-gradient(
+            ellipse at top left,
+            var(--glow-primary),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at top right,
+            var(--glow-secondary),
+            transparent 40%
+        );
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+#root {
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--color-button-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
